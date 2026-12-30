@@ -1,7 +1,7 @@
 .patterns, .fixes, .past { list-style: none; padding-left: 0; }
 .patterns, .fixes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
 .patterns > li, .fixes > li { margin: 0; overflow-wrap: anywhere; }
-.pattern { border-left: 8px solid var(--accent); }
+.pattern { }
 .suggested { border: 2px dashed var(--accent2); }
 textarea { width: 100%; }
 textarea { resize: vertical; }

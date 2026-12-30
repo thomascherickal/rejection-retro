@@ -18,7 +18,7 @@ describe('logging', () => {
     const ctx = await start();
     click('Try sample data');
     await settle();
-    expect(ctx.store.data.entries).toHaveLength(6);
+    expect(ctx.store.data.entries).toHaveLength(60);
     click('Remove sample data');
     await settle();
     go(ctx, '');

@@ -51,10 +51,10 @@ describe('the pattern screen', () => {
     await press('Show past entries');
     byText('Remove').click();
     await settle();
-    expect(ctx.store.data.entries).toHaveLength(5);
+    expect(ctx.store.data.entries).toHaveLength(59);
     $('.toasts button').click();
     await settle();
-    expect(ctx.store.data.entries).toHaveLength(6);
+    expect(ctx.store.data.entries).toHaveLength(60);
     await ctx.store.update((d) => { d.entries = d.entries.slice(0, 4); });
     ctx.rerender();
     expect(text()).toContain('1 more needed.');
@@ -70,7 +70,7 @@ describe('the pattern screen', () => {
     click('Log one');
     await ctx.store.update((d) => Object.assign(d, ctx.app.sample(Date.now())));
     go(ctx, 'picture');
-    expect(text()).toContain('of your last 6 got past the first screen.');
+    expect(text()).toContain('of your last 10 got past the first screen.');
     expect($$('td.heat3').length).toBeGreaterThan(0);
     expect($$('td.heat0').length).toBeGreaterThan(0);
     go(ctx, 'feedback');

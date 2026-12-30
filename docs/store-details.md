@@ -21,7 +21,7 @@ Log each rejection soon after it happens and say whether they told you or you ar
 
 ## Privacy and offline use
 
-Everything stays in your browser. There is no account, no tracking and no AI, and the app never sends a message. You can hide past entries, export them or delete everything. After the first visit it works with no connection.
+Everything stays in your browser. There is no account and no tracking, and the app never sends a message. An optional AI assistant works only with your own OpenRouter key, and only what you ask it leaves the device. You can hide past entries, export them or delete everything. After the first visit it works with no connection.
 
 ## Install it
 

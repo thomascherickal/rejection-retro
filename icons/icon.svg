@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <linearGradient id="tile" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#ffae2e"/><stop offset="1" stop-color="#8a3a00"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+ <radialGradient id="coin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e2620a"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="118" fill="url(#tile)"/>
+<rect x="8" y="8" width="496" height="496" rx="118" fill="url(#shine)"/>
+<rect x="12" y="12" width="488" height="488" rx="114" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
+
+<g filter="url(#soft)">
+  <path d="M368,190 A132,132 0 1 0 380,300" fill="none" stroke="url(#rim)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M376,128 L376,196 L310,196" fill="none" stroke="url(#rim)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256,352 C190,306 170,280 170,248 C170,222 190,204 214,204 C232,204 248,214 256,230 C264,214 280,204 298,204 C322,204 342,222 342,248 C342,280 322,306 256,352 Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <g filter="url(#shadow)"><circle cx="380" cy="388" r="40" fill="url(#coin)" stroke="#fff3d6" stroke-width="5"/><circle cx="380" cy="388" r="29" fill="none" stroke="#b9500a" stroke-opacity=".45" stroke-width="3"/><g transform="translate(380 388)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M0,16 L0,-15 M-12,-4 L0,-16 L12,-4"/></g></g></g>
+</svg>

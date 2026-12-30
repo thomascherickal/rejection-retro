@@ -8,7 +8,7 @@ Log each rejection, find the pattern and fix one thing this week. Free, private 
 
 ## What it does
 
-Records rejections by stage and cause, finds a pattern by fixed, visible rules and suggests one fix at a time. It does no AI analysis.
+Records rejections by stage and cause, finds a pattern by fixed, visible rules and suggests one fix at a time. Its pattern finding uses no AI; an optional AI assistant, with your own OpenRouter key, can answer questions about it.
 
 ## Run it
 

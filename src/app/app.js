@@ -26,6 +26,20 @@ export const app = {
   },
   labels: { entries: 'rejections', fixes: 'fixes' },
   sample,
+  ai: {
+    queries: [
+      "What pattern do you see in my rejections so far?",
+      "Suggest three fixes for the stage where I get rejected most.",
+      "Draft a short, gracious reply to a rejection email.",
+      "Write a polite message asking for feedback after an interview.",
+      "How do I tell a skills gap from bad luck in my rejections?",
+      "Turn this week's rejections into one thing to practise.",
+      "How should I prepare differently after a final-round rejection?",
+      "What can I learn from rejections at the resume screen stage?",
+      "Help me reframe a tough rejection so I keep going.",
+      "When is it worth reapplying to a company that turned me down?",
+    ],
+  },
   routes: [
     { path: '', label: 'Log', render: logScreen },
     { path: 'pattern', label: 'Pattern', render: patternScreen },

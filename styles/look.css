@@ -102,7 +102,8 @@ fieldset.card > legend + * { clear: both; }
 :where([data-theme='professional']) input, :where([data-theme='professional']) select, :where([data-theme='professional']) textarea { border-radius: 4px; }
 [data-theme='professional'] .past > .card { display: grid; gap: 0 1.5rem; padding-block: 0.7rem; margin-bottom: 0.4rem; }
 [data-theme='professional'] .past > .card p { margin: 0; }
-@media (min-width: 44rem) {
+/* The docked assistant takes about 25rem from 1000px up, so the row layout waits for 70rem there. */
+@media (min-width: 44rem) and (max-width: 999.98px), (min-width: 70rem) {
   [data-theme='professional'] .past > .card { grid-template-columns: 1fr 1.4fr auto; align-items: center; }
 }
 

@@ -5,6 +5,17 @@ import { pictureScreen } from './picture.js';
 import { feedbackScreen } from './feedback.js';
 import { careScreen } from './care.js';
 import { STAGES, CAUSES } from '../rules/lists.js';
+import { findPatterns } from '../rules/pattern.js';
+
+const inPattern = (r, all) => findPatterns(all.entries).patterns.some((p) => p.stage === r.stage && p.cause === r.cause);
+/** The Sample Data tab: rejections by the stage where they ended, marked when they belong to the pattern. */
+const sampleView = {
+  sections: [
+    { collection: 'entries', title: 'Rejections', groupBy: (r) => r.stage,
+      item: (r, all) => ({ title: `${r.company}, ${r.role}`, lines: [`${r.date}. ${r.cause}${r.topic ? `, ${r.topic}` : ''}. ${r.told ? 'They told me.' : 'My guess.'}`,
+        r.said && `They said: ${r.said}`, r.well && `Went well: ${r.well}`, r.next && `Next time: ${r.next}`], tags: inPattern(r, all) ? [`A pattern: ${r.stage}, ${r.cause}`] : [] }) },
+  ],
+};
 
 const common = { id: 'str', updatedAt: 'num', sample: { opt: 'bool' } };
 
@@ -26,6 +37,7 @@ export const app = {
   },
   labels: { entries: 'rejections', fixes: 'fixes' },
   sample,
+  sampleView,
   explain: {
     what: "Rejection Retro turns every no into something useful. You log each rejection by stage and cause, the app finds the pattern with fixed, visible rules, and it suggests one fix at a time to work on this week.",
     steps: [

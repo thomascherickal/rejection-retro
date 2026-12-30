@@ -21,7 +21,7 @@ async function log(page, company) {
 }
 
 test('log five entries by keyboard and get one fix', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./#/');
   for (const name of ['A', 'B', 'C', 'D', 'E']) await log(page, name);
   await page.goto('./#/pattern');
   await expect(page.getByRole('heading', { name: 'A possible pattern: Screen, Compensation' })).toBeVisible();

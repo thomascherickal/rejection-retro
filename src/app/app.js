@@ -26,6 +26,17 @@ export const app = {
   },
   labels: { entries: 'rejections', fixes: 'fixes' },
   sample,
+  explain: {
+    what: "Rejection Retro turns every no into something useful. You log each rejection by stage and cause, the app finds the pattern with fixed, visible rules, and it suggests one fix at a time to work on this week.",
+    steps: [
+      "Open Log and record a rejection: the company, the stage where it ended and the main cause.",
+      "Say whether they told you the cause or you are guessing.",
+      "After five entries, open Pattern to see what keeps coming up.",
+      "Add the suggested fix to your list, edit it to suit you, and mark it done.",
+      "Open Whole picture for every stage at a glance, and Ask for feedback for a polite message to send.",
+    ],
+    preview: "picture",
+  },
   ai: {
     queries: [
       "What pattern do you see in my rejections so far?",

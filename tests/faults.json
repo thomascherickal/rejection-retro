@@ -1,0 +1,17 @@
+[
+  ["src/rules/pattern.js", "WINDOW = 20", "WINDOW = 21"],
+  ["src/rules/pattern.js", "NEEDED = 5", "NEEDED = 4"],
+  ["src/rules/pattern.js", "g.length >= 3 && ", ""],
+  ["src/rules/pattern.js", "g.length * 10 >= considered.length * 3", "g.length * 10 > considered.length * 3"],
+  ["src/rules/pattern.js", "|| j - i", "|| i - j"],
+  ["src/rules/pattern.js", "e.cause !== CLOSED", "true"],
+  ["src/rules/pattern.js", "n * 2 >= group.length", "n * 2 > group.length"],
+  ["src/rules/pattern.js", ".slice(0, 2)", ".slice(0, 3)"],
+  ["src/rules/pattern.js", "* 2 > g.length", "* 2 > g.length + 9"],
+  ["src/rules/lists.js", ".toLowerCase()", ""],
+  ["src/rules/fixes.js", "MAX_OPEN = 3", "MAX_OPEN = 4"],
+  ["src/rules/fixes.js", "QUIET_DAYS = 30", "QUIET_DAYS = 29"],
+  ["src/rules/fixes.js", "AFTER = 3", "AFTER = 2"],
+  ["src/rules/overview.js", "age < 7", "age < 8"],
+  ["src/rules/overview.js", "> 1).length", "> 0).length"]
+]

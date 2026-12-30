@@ -8,12 +8,12 @@ export const AFTER = 3;
 
 const same = (a, b) => a.stage === b.stage && a.cause === b.cause;
 
-/** Suggestions for patterns that have no open fix and were not dismissed in the last 30 days. */
+/** Suggestions for patterns that have no open fix and were not done or dismissed in the last 30 days. */
 export function offered(patterns, fixes, today) {
   const room = MAX_OPEN - fixes.filter((f) => f.status === 'open').length;
   return patterns
     .filter((p) => !fixes.some((f) => same(f, p) && (f.status === 'open'
-      || (f.status === 'dismissed' && daysBetween(f.date, today) < QUIET_DAYS))))
+      || daysBetween(f.date, today) < QUIET_DAYS)))
     .slice(0, Math.max(0, room))
     .map((p) => ({ stage: p.stage, cause: p.cause, ...suggest(p) }));
 }

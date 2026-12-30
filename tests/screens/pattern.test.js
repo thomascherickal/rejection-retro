@@ -25,6 +25,7 @@ describe('the pattern screen', () => {
     expect(ctx.store.data.fixes[0].action).toBe('My own action');
     await press('Done');
     expect(text()).toContain('Things I fixed');
+    expect($('.suggested')).toBeNull();
     expect(text()).toContain('3 more entries to tell.');
     await ctx.store.update((d) => d.entries.push(...[1, 2, 3].map((n) => ({ ...d.entries[0], id: `n${n}`, savedAt: Date.now() + n }))));
     ctx.rerender();

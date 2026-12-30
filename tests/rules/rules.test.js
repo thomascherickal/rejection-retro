@@ -33,11 +33,18 @@ describe('fixes', () => {
     expect(suggest(p).done).toMatch(/^Done when /);
     expect(suggest({ stage: 'Skills round', cause: 'Missing skill' }).action).toContain('the topic');
   });
+  it('asks you to find out more when the cause is unknown, whatever the round', () => {
+    for (const stage of ['Skills round', 'Story round']) {
+      expect(suggest({ stage, cause: 'Do not know' }).action).toContain('feedback request');
+      expect(suggest({ stage, cause: 'No reply' }).action).toContain('Follow up once');
+    }
+  });
   it('offers at most three open and hides a dismissed one for 30 days', () => {
     const fix = (status, date, stage = 'Screen') => ({ stage, cause: 'Compensation', status, date });
     expect(offered([p], [], '2027-02-01')).toHaveLength(1);
     expect(offered([p], [fix('open', '2027-01-01')], '2027-02-01')).toEqual([]);
     expect(offered([p], [fix('dismissed', '2027-01-03')], '2027-02-01')).toEqual([]);
+    expect(offered([p], [fix('done', '2027-01-03')], '2027-02-01')).toEqual([]);
     expect(offered([p], [fix('dismissed', '2027-01-02')], '2027-02-01')).toHaveLength(1);
     expect(offered([p], ['Offer', 'Application', 'Team round'].map((s) => fix('open', '2027-01-01', s)), '2027-02-01')).toEqual([]);
   });
